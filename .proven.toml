@@ -14,6 +14,18 @@ command = "mix test test/e2e" # the public-API end-to-end test; there is no sepa
 [categories.build.elixir]
 command = "mix compile"
 
+# Shell: the only shell file is setup.sh, a bootstrap installer that installs
+# prerequisites and hands off to `just setup`. It is not a unit, smoke or
+# build target, and running it in the gate would mutate the runner.
+[categories.unit.shell]
+na = "setup.sh is a bootstrap installer, not a unit-test target; the library is tested through the Elixir unit command"
+
+[categories.smoke.shell]
+na = "setup.sh is a bootstrap installer with no service to smoke; it installs prerequisites and hands off to just setup"
+
+[categories.build.shell]
+na = "shell scripts have no build step; setup.sh is run directly by a person setting up, not compiled"
+
 [categories.p2p]
 na = "single library with no inter-component or inter-process seam; its API is exercised by the unit and e2e tests"
 
